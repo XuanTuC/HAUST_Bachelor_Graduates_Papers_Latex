@@ -3,7 +3,7 @@
 
 一、使用前提
 
-本模板必须使用 XeLaTeX 编译，参考文献使用 Biber。主文件是 main.tex。
+本模板必须使用 XeLaTeX 编译，完整版用 Biber，快速版用 BibTeX。主文件是 main.tex。
 请保留整个模板文件夹的目录结构，所有源文件使用 UTF-8 编码。
 只想查看排版效果时，直接打开“模板预览.pdf”即可，无需安装 LaTeX。
 
@@ -11,7 +11,7 @@
 二、在 TeXCraft 中看到 Emergency stop 怎么办
 
 如果报错为 “haustthesis.cls:5: error: Emergency stop”，请先检查编译引擎。
-第 5 行的 \RequireXeTeX 会在引擎不匹配时主动停止编译。
+类文件中的 \RequireXeTeX 会在引擎不匹配时主动停止编译。
 TeXCraft 的内置编译选项只有 Auto、LuaLaTeX 和 pdfLaTeX，
 无法选用 XeLaTeX。可以在 TeXCraft 中编辑并保存源码，再按第三节编译。
 
@@ -22,12 +22,20 @@ main.tex 开头的编译器注释只对支持该设置的编辑器生效。
 三、编译方式（任选一种）
 
 方式一    在线编译
-在 Overleaf 新建项目，选择 Upload Project，直接上传 HAUST-Overleaf.zip。
-下载地址
-https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.1/HAUST-Overleaf.zip
+在 Overleaf 新建项目，选择 Upload Project，直接上传以下任一 ZIP。
+快速版（适合首次试用或编译超时的项目）
+https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Fast.zip
+完整版（保留原有文献样式和 TikZ 绘图）
+https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Full.zip
+
+快速版使用 \documentclass[fast]{haustthesis}，以 BibTeX 处理 references.bib，
+第三章使用矢量图，保留 TikZ 源代码。作者列表和文献断行可能与完整版不同。
+切换到完整版时删除 [fast]，将主文件顶部的文献工具注释改回 biber。
+切换文献工具后若有缓存错误，执行一次 Recompile from scratch。
+若更新已有论文，请先备份，具体迁移方法见 README.md。
 
 自行打包时，请将 main.tex、latexmkrc 和 haustthesis.cls 放在 ZIP 顶层，
-并保留各子目录。已有项目只需添加或合并 latexmkrc，无需替换论文内容。
+并保留各子目录。已有项目的引擎设置可通过添加或合并 latexmkrc 更新。
 latexmkrc 文件名没有前导点和扩展名，负责让 latexmk 调用 XeLaTeX。
 如果仍提示 XeTeX is required，请将主文件设为 main.tex，编译器选择
 XeLaTeX，再选择 Recompile from scratch 清除旧缓存并重新编译。
@@ -51,7 +59,7 @@ XeLaTeX，再选择 Recompile from scratch 清除旧缓存并重新编译。
     xelatex main.tex
     xelatex main.tex
 
-第二条命令的参数是 main，不带 .tex 后缀。编译完成后查看 main.pdf。
+快速版将第二条替换为 bibtex main。第二条命令的参数是 main，不带 .tex 后缀。编译完成后查看 main.pdf。
 如果已安装 latexmk，也可以用一条命令完成上述流程。
 
     latexmk -xelatex main.tex

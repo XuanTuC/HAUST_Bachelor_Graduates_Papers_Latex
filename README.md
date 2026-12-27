@@ -1,6 +1,6 @@
 # 河南科技大学计算机系本科毕业论文 LaTeX 模板
 
-[下载 Overleaf 导入包](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.1/HAUST-Overleaf.zip) · [下载完整仓库 ZIP](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/archive/refs/heads/main.zip) · [查看 14 页 PDF 预览](模板预览.pdf) · [使用注意事项](注意事项.txt) · [反馈问题](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/issues)
+[下载 Overleaf 快速版](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Fast.zip) · [下载完整版](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Full.zip) · [下载完整仓库 ZIP](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/archive/refs/heads/main.zip) · [查看 14 页 PDF 预览](模板预览.pdf) · [使用注意事项](注意事项.txt) · [反馈问题](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/issues)
 
 由玄兎根据自己的河南科技大学本科毕业设计论文整理。模板包含双面排版、两种封面、学位论文声明与授权说明、中英文摘要、自动目录、六章示例、参考文献、致谢和附录。
 
@@ -10,16 +10,27 @@
 
 ## 导入 Overleaf
 
-1. 下载 [HAUST-Overleaf.zip](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.1/HAUST-Overleaf.zip)。在 Overleaf 选择 **New Project → Upload Project**，直接上传这个 ZIP，无需解压。导入包包含全部编译源文件及示例，Word 封面和预览文档在完整仓库中。
-2. 确认文件树顶层有 [main.tex](main.tex)、[latexmkrc](latexmkrc) 和 [haustthesis.cls](haustthesis.cls)。主文件选 `main.tex`。项目配置会让 latexmk 在默认 PDF 模式下也调用 XeLaTeX，参考文献由 Biber 处理。
-3. 如果日志开头仍显示 `This is pdfTeX`，或提示 `XeTeX is required`，在 **Settings → Compiler** 中选择 **XeLaTeX**，然后点 **Recompile from scratch**。请勿删除类文件中的引擎检查。
+| 适用场景 | 下载 | 编译方式 |
+| --- | --- | --- |
+| 首次试用或出现编译超时 | [快速版 ZIP](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Fast.zip) | XeLaTeX + BibTeX，直接读取第三章的矢量图 |
+| 编辑 TikZ、使用原文献格式或定稿 | [完整版 ZIP](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Full.zip) | XeLaTeX + Biber，编译 TikZ 源码 |
 
-**已经在写论文？** 只需把 [latexmkrc](latexmkrc) 的原始文件放在项目根目录，与 `main.tex` 同级，文件名没有前导点和扩展名。已有同名配置时请合并，保留自己的规则。无需覆盖正文、个人信息或样式文件。
+1. 在 Overleaf 选择 **New Project → Upload Project**，直接上传一个 ZIP。两个版本均保留源码和注释。Word 封面和预览文件在完整仓库中。
+2. 在 **Settings → Compiler** 中选择 **XeLaTeX**，主文件选 [main.tex](main.tex)。确认 [latexmkrc](latexmkrc)、[haustthesis.cls](haustthesis.cls) 和主文件在同一层。
+3. 看到 **Your project needs more compile time** 表示编译超时。先用快速版，日常编辑时保留编译缓存。切换文献工具后如有旧缓存报错，再执行一次 **Recompile from scratch**。
+
+### 已有项目如何升级
+
+先复制项目备份。若只想去掉 xeCJK 字体重复定义，更新 [haustthesis.cls](haustthesis.cls) 即可。新版本沿用 ctex 的中文字体，避免在 Fandol 之外重复加载 Noto。自定义过类文件的项目请先比较差异。
+
+启用快速版时，在主文件使用 `\documentclass[fast]{haustthesis}`，并在本地编辑器使用 BibTeX。两个版本都读取 `references.bib`。快速版采用 IEEEtran.bst，作者列表、断行和排序细节可能不同，不支持 biblatex 专用指令。快速版不加载 TikZ，原示例图位置的条件分支见 [第三章](chapters/03-design.tex)，需要 [search-flow.pdf](figures/search-flow.pdf)。已有自绘 TikZ 图时，请先导出 PDF 并用 `\includegraphics` 引用，或保留完整版。请勿覆盖已写好的章节。
+
+切回完整版时，将主文件改回 `\documentclass{haustthesis}`，将文件头的文献工具注释改为 `% !BIB program = biber`。定稿前请核对参考文献、字体和分页。
 
 ## 第一次使用
 
 1. 本地使用请解压完整仓库，保留目录结构。在线导入请按上节操作。
-2. 将 [main.tex](main.tex) 设为主文件，选择 **XeLaTeX** 编译。文献工具使用 **Biber**。先编译一次示例，确认可以生成 PDF。
+2. 将 [main.tex](main.tex) 设为主文件，选择 **XeLaTeX** 编译。仓库默认使用完整版和 **Biber**。先编译一次示例，确认可以生成 PDF。
 3. 打开 [info.tex](info.tex) 填写中英文题目、姓名、学院、专业、导师、日期和关键词。中文题目只排一行时，把第二行保留为 `\newcommand*{\TitleSecond}{}`。题目较长时，可在同一文件里设置页眉简称。
 4. 替换摘要、各章正文、参考文献、致谢和附录。增删章节时同步修改 `main.tex` 中的 `\input` 和 `\clearpage`。
 
@@ -33,7 +44,7 @@
 latexmk -xelatex main.tex
 ```
 
-没有 latexmk 时，依次运行下面四条命令。第二条只写文件名，不加扩展名。
+没有 latexmk 时，完整版依次运行下面四条命令。快速版将第二条换成 `bibtex main`。第二条只写文件名，不加扩展名。
 
 ```sh
 xelatex main.tex
@@ -76,9 +87,9 @@ xelatex main.tex
 
 ## 常见问题
 
-**TeXCraft 提示 `haustthesis.cls:5: Emergency stop` 怎么办？**
+**TeXCraft 提示 `haustthesis.cls 中出现 Emergency stop` 怎么办？**
 
-模板使用 xeCJK，需要 XeLaTeX。当前 TeXCraft 内置编译器无法选择 XeLaTeX，可以保存源码后在本地编译，或使用 Overleaf 的 XeLaTeX 选项。请保留第 5 行的引擎检查。
+模板使用 xeCJK，需要 XeLaTeX。当前 TeXCraft 内置编译器无法选择 XeLaTeX，可以保存源码后在本地编译，或使用 Overleaf 的 XeLaTeX 选项。请保留类文件中的引擎检查。
 
 **目录为空或引用显示问号怎么办？**
 

@@ -1,5 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}[2020-10-01]
 \ProvidesClass{haustthesis}[2026/12/27 HAUST undergraduate thesis]
+\newif\ifHAUSTfast
+\DeclareOption{fast}{\HAUSTfasttrue}
+\ProcessOptions\relax
 \LoadClass[a4paper,12pt,twoside]{article}
 \RequirePackage{iftex}
 \RequireXeTeX
@@ -30,6 +33,7 @@
 \RequirePackage{booktabs}  % 三线表支持
 \RequirePackage{caption}
 % TikZ 绘图
+\ifHAUSTfast\else
 \RequirePackage{tikz}
 \usetikzlibrary{positioning, shapes, arrows.meta, fit, backgrounds, calc, shadows}
 \tikzstyle{boxstyle}=[draw, thick, rectangle, rounded corners=3pt, inner sep=6pt, font=\xiaowuhao, align=center, drop shadow={shadow xshift=0.5pt, shadow yshift=-0.5pt, opacity=0.1}]
@@ -39,6 +43,7 @@
 \tikzstyle{stagestyle}=[font=\liuhao\songti, text=black!55!black]
 \tikzset{startend/.style={draw, thick, circle, minimum size=0.6cm, font=\liuhao\bfseries}}
 \tikzset{diamondnode/.style={draw, thick, diamond, aspect=1.6, inner sep=3pt, font=\liuhao}}
+\fi
 % 参考文献（使用 biblatex，不加载 natbib）
 % 超链接
 \RequirePackage[hidelinks,hypertexnames=false]{hyperref}
@@ -63,9 +68,7 @@
 \RequirePackage{multicol}
 
 % ==================== 字体设置 ====================
-% 缺少原稿指定的字体时，沿用 ctex 的中文字体，西文优先回退到 TeX Gyre。
-\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{}
-\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{}
+% 由 ctex 按平台设置中文字体，避免重复载入整套 CJK 字体。
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
   \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{}}
 \IfFontExistsTF{Arial}{\setsansfont{Arial}}{%
@@ -169,21 +172,27 @@
 \renewcommand{\theequation}{\arabic{section}-\arabic{equation}}
 
 % ==================== 参考文献设置 ====================
-\RequirePackage[style=ieee, backend=biber]{biblatex}
-\addbibresource{references.bib}
-
-% 引文采用方括号上标形式（如 [1]）
-\RequirePackage{letltxmacro}
-\LetLtxMacro{\origcite}{\cite}
-\renewcommand{\cite}[1]{\textsuperscript{\origcite{#1}}}
-
-\defbibheading{bibliography}{%
+\newcommand{\HAUSTbibheading}{%
   \phantomsection
   \addcontentsline{toc}{section}{参考文献}%
   \begin{center}
     {\sanhao\heiti 参考文献}
   \end{center}
 }
+\ifHAUSTfast
+  % 快速模式仍读取 references.bib，由 BibTeX 处理文献。
+  \patchcmd{\thebibliography}{\section*{\refname}}{\HAUSTbibheading}{}{}%
+  \newcommand{\printbibliography}{\bibliographystyle{IEEEtran}\bibliography{references}}
+\else
+  \RequirePackage[style=ieee, backend=biber]{biblatex}
+  \addbibresource{references.bib}
+  \defbibheading{bibliography}{\HAUSTbibheading}
+\fi
+
+% 引文采用方括号上标形式（如 [1]）
+\RequirePackage{letltxmacro}
+\LetLtxMacro{\origcite}{\cite}
+\renewcommand{\cite}[1]{\textsuperscript{\origcite{#1}}}
 
 % ==================== 代码环境 ====================
 \lstset{

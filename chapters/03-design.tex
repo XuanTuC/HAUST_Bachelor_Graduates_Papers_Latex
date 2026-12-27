@@ -10,6 +10,9 @@
 
 \begin{figure}[H]
 \centering
+\ifHAUSTfast
+  \includegraphics{figures/search-flow.pdf}%
+\else
 \begin{tikzpicture}[node distance=1cm and 1.1cm,
   item/.style={boxstyle,minimum width=2.65cm,minimum height=0.9cm}]
   % ===== 上层流水线：索引构建 =====
@@ -28,7 +31,8 @@
   \draw[arrowstyle] (encode) -- (rank);
   % 跨层连接
   \draw[arrowstyle] (index) -- (rank);
-\end{tikzpicture}
+\end{tikzpicture}%
+\fi
 \caption{校园文档检索流程}
 \label{fig:search}
 \end{figure}
