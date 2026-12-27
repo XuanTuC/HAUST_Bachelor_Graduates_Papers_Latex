@@ -1,0 +1,17 @@
+.retex/
+.texcraft-cache/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+/main.pdf
+/cover.pdf
+~$*.docx

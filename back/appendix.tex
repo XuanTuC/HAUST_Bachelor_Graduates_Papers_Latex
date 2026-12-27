@@ -1,0 +1,35 @@
+% !TeX root = ../main.tex
+% ==================== 附录 ====================
+% 附录标题：三号黑体居中，两字中间空一格
+\begin{center}
+    {\sanhao\heiti 附\quad 录}
+\end{center}
+\phantomsection
+\addcontentsline{toc}{section}{附录}
+\vspace{\baselineskip}
+
+% 附录A
+\begin{center}
+    {\sihao\heiti 附录A\quad 测试记录字段}
+\end{center}
+\vspace{\baselineskip}
+
+每条测试记录包含查询编号、查询原文、预期段落编号和首条结果编号。编号采用字符串存储，以保留前导零。
+
+\vspace{2\baselineskip}
+
+% 附录B
+\begin{center}
+    {\sihao\heiti 附录B\quad 测试记录示例}
+\end{center}
+\vspace{\baselineskip}
+
+下面给出表~\ref{tab:cases} 中第三条查询的记录格式。
+\begin{lstlisting}[frame=single]
+{
+    "query_id": "03",
+    "query": "How do I defer an exam?",
+    "expected": "exam-defer",
+    "actual": "exam-resit"
+}
+\end{lstlisting}

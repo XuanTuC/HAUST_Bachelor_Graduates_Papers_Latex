@@ -1,0 +1,21 @@
+% !TeX root = ../main.tex
+\section{系统详细设计与实现}
+
+\subsection{文档处理模块}
+每个段落保留文档编号、小标题、正文和原文链接。以校园卡指南为例，“挂失”和“补办”分别建立索引，二者共享同一个原文链接。
+
+\subsection{检索模块}
+系统先去除查询首尾的空白字符。对于空查询，页面提示用户输入问题。对于有效查询，系统调用编码模块，按式~\eqref{eq:cosine} 计算候选段落的得分。
+
+% 代码示例。篇幅较长的源程序可移至附录。
+\begin{lstlisting}[language=Python]
+def rank_passages(rows, limit=5):
+    if limit <= 0:
+        return []
+    ordered = sorted(rows, key=lambda r: (
+        -r["score"], r["doc_id"], r["position"]
+    ))
+    return ordered[:limit]
+\end{lstlisting}
+
+参数 \texttt{limit} 控制页面最多展示的条数。候选段落不足时，函数只返回已有记录。

@@ -1,0 +1,27 @@
+% !TeX root = ../main.tex
+% ==================== 中文标题页 ====================
+\begin{center}
+    % 中文标题（三号黑体居中，可分1或2行）
+    {\sanhao\heiti \ThesisDisplayTitle} \\[1\baselineskip]
+
+    % 空一行居中打印"摘要"
+    {\sanhao\heiti 摘\quad 要} \\[1\baselineskip]
+\end{center}
+
+% 摘要内容（小四号宋体）
+\begin{spacing}{1.5}
+{\xiaosihao\songti
+    校园办事指南常用“补办校园卡”作标题，学生却可能搜索“饭卡丢了怎么办”。两种说法没有相同的关键词，按字面匹配容易漏掉相关文档。
+
+    本文以校园办事指南为例，介绍一种基于句向量的检索方法。系统将指南按小标题拆分为段落，记录每段的原文链接，再按查询与段落的余弦相似度排列结果。用户可以从检索结果返回原文，核对办理条件和所需材料。
+
+    本示例用三条查询演示如何计算首条命中率。正式论文应在此写明测试集规模、对照方法、主要结果和适用范围。
+}
+
+\vspace{\baselineskip}
+
+% 关键词（小四号黑体）
+\noindent{\xiaosihao\heiti 关键词：}{\xiaosihao\songti \KeywordsCN}
+\end{spacing}
+
+\newpage

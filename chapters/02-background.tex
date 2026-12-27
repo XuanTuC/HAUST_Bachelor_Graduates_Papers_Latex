@@ -1,0 +1,18 @@
+% !TeX root = ../main.tex
+\section{相关技术概述}
+
+\subsection{文本表示}
+将查询和文档段落分别编码为同一维度的向量。查询向量记为 $\mathbf{q}$，第 $i$ 个段落的向量记为 $\mathbf{d}_i$。两者均为非零向量。
+
+\subsection{相似度计算}
+\subsubsection{余弦相似度}
+本文用式~\eqref{eq:cosine} 计算查询与段落的相似度。
+\begin{equation}
+  s_i=\frac{\mathbf{q}^{\mathsf T}\mathbf{d}_i}
+  {\lVert\mathbf{q}\rVert_2\,\lVert\mathbf{d}_i\rVert_2}
+  \label{eq:cosine}
+\end{equation}
+其中，分子为两个向量的内积，分母为两个向量的欧氏范数之积。方向越接近，得分越高。
+
+\subsubsection{排序规则}
+系统按得分从高到低排列候选段落。若两段得分相同，则按文档编号和段落序号排序，使同一版本的索引对相同查询给出稳定的结果。

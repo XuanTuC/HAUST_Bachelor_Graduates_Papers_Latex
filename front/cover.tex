@@ -1,0 +1,41 @@
+% !TeX root = ../main.tex
+% ==================== 封面 ====================
+\newgeometry{top=2.54cm, bottom=2.54cm, left=2.5cm, right=2.5cm, bindingoffset=0cm}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.5cm}
+
+% 校徽在左，校名图片+文字在右
+\begin{tabular}[b]{@{}c@{\hspace{0.35cm}}c@{}}
+\includegraphics[width=0.97in,height=0.99in]{figures/image2.jpeg} &
+\begin{tabular}[b]{@{}c@{}}
+\includegraphics[width=10.91cm,height=2.23cm]{figures/image3.jpeg} \\[0.1cm]
+\parbox{10.91cm}{\centering\resizebox{\linewidth}{!}{\rmfamily HENAN UNIVERSITY OF SCIENCE \& TECHNOLOGY}}
+\end{tabular}
+\end{tabular}
+
+\vspace{1.5cm}
+
+{\yihao\songti 毕\  业\  设\  计（论\  文）}
+
+\vspace{2.5cm}
+{\sanhao\heiti
+\begin{tabular}[t]{@{}r@{\quad}c@{}}
+题目 & \underline{\makebox[11cm][c]{\TitleFirst}}%
+\ifdefempty{\TitleSecond}{}{\\[0.3cm] & \underline{\makebox[11cm][c]{\TitleSecond}}}
+\end{tabular}\par}
+
+\vfill
+{\xiaosan\songti
+\begin{tabular}{@{}l@{\quad}c@{}}
+姓\qquad 名 & \underline{\makebox[7cm][c]{\sihao\StudentName}} \\[8pt]
+学\qquad 院 & \underline{\makebox[7cm][c]{\sihao\CollegeName}} \\[8pt]
+专\qquad 业 & \underline{\makebox[7cm][c]{\sihao\MajorName}} \\[8pt]
+指导教师    & \underline{\makebox[7cm][c]{\sihao\AdvisorName}}
+\end{tabular}\par}
+
+\vfill
+{\sihao\songti \ThesisDate}
+\vspace*{1.2cm}
+\end{center}
+\restoregeometry

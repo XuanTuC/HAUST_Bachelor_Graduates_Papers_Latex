@@ -1,0 +1,75 @@
+% !TeX root = ../main.tex
+% 在正文的 figure 环境中用 \input{examples/connection} 插入。
+\begin{tikzpicture}[font=\small]
+
+% =========================================================
+% 左侧：本地机器 (y=2.2 ~ -3.6)
+% =========================================================
+
+\draw[dashed, thick, rounded corners=6pt, fill=blue!2, draw=blue!40!black!30]
+  (-6.6,-3.6) rectangle (-1.7,2.2);
+
+\node[font=\xiaowuhao\heiti, fill=blue!15!black!55, text=white, rounded corners=3pt, inner xsep=6pt, inner ysep=2pt]
+  at (-4.15,1.85) {本地机器（CTF Agent）};
+
+\node[boxstyle, fill=blue!6, minimum height=0.9cm, minimum width=3.4cm]
+  (agent) at (-4.15,0.8) {CTF Agent 主程序\\FastAPI + LangGraph};
+
+\node[boxstyle, fill=cyan!6, minimum height=0.9cm, minimum width=3.4cm]
+  (rag) at (-4.15,-0.9) {RAG 模块\\ChromaDB};
+
+\node[boxstyle, fill=teal!6, minimum height=0.9cm, minimum width=3.4cm]
+  (ssh) at (-4.15,-2.6) {SSH Agent\\Paramiko};
+
+\draw[arrowstyle] (agent) -- (rag);
+\draw[arrowstyle] (rag) -- (ssh);
+
+% =========================================================
+% 中间：SSH 通道
+% =========================================================
+
+\node[font=\xiaowuhao\bfseries] at (0.4,1.2) {子AGENT：SSH 连接};
+\node[font=\liuhao] at (0.4,0.7) {（加密通信通道）};
+
+\draw[<->, thick, >=Latex] (-1.7,0.05) -- node[above, font=\liuhao, fill=white, inner sep=2pt] {命令 / 文件传输} (0.6,0.05);
+\draw[<->, thick, >=Latex] (1.1,0.05) -- node[above, font=\liuhao, fill=white, inner sep=2pt] {远程执行} (2.3,0.05);
+
+% =========================================================
+% 右侧：远程沙箱服务器 (y=2.2 ~ -3.6)
+% =========================================================
+
+\draw[dashed, thick, rounded corners=6pt, fill=green!2, draw=green!40!black!30]
+  (2.3,-3.6) rectangle (7.0,2.2);
+
+\node[font=\xiaowuhao\heiti, fill=green!15!black!55, text=white, rounded corners=3pt, inner xsep=6pt, inner ysep=2pt]
+  at (4.65,1.85) {远程沙箱服务器（容器化）};
+
+\node[boxstyle, fill=green!6, minimum height=0.9cm, minimum width=3.4cm]
+  (task1) at (4.65,0.8) {Task 1\\\texttt{/tmp/ctf\_task\_001}};
+
+\node[boxstyle, fill=green!6, minimum height=0.9cm, minimum width=3.4cm]
+  (task2) at (4.65,-0.9) {Task 2\\\texttt{/tmp/ctf\_task\_002}};
+
+\node[boxstyle, fill=green!6, minimum height=0.9cm, minimum width=3.4cm]
+  (task3) at (4.65,-2.6) {Task 3\\\texttt{/tmp/ctf\_task\_003}};
+
+% =========================================================
+% 沙箱工具环境
+% =========================================================
+
+\draw[thick, rounded corners=4pt, fill=orange!4, draw=orange!50!black!40]
+  (2.5,-4.5) rectangle (6.8,-6.0);
+
+\node[align=center, font=\xiaowuhao, fill=orange!6, rounded corners=3pt, inner sep=6pt, thick, draw=orange!50!black!30]
+  at (4.65,-5.25) {沙箱工具环境\\[2pt]\texttt{Python3 / gcc / gdb / nmap}\\\texttt{binwalk / pwntools}};
+
+\draw[arrowstyle] (task3.south) -- (4.65,-4.5);
+
+% =========================================================
+% 安全机制
+% =========================================================
+
+\node[align=center, font=\xiaowuhao\songti, fill=red!3, rounded corners=3pt, inner xsep=8pt, inner ysep=4pt, thick, draw=red!40!black!30]
+  at (4.65,-6.7) {{\heiti 安全机制：} 危险命令拦截 $\mid$ 超时控制 $\mid$ 输出长度限制 $\mid$ 任务隔离};
+
+\end{tikzpicture}

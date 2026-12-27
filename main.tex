@@ -1,0 +1,75 @@
+% !TeX program = xelatex
+% !BIB program = biber
+\documentclass{haustthesis}
+% ==================== 文档说明 ====================
+% 作者：玄兎 ,编译器：xelatex
+% 本文件适用于河南科技大学理工科(STEM)(信息工程/人工智能学院)本科生书写 毕业设计（论文） 
+% 封面有两种插入方式：
+% 1，front/cover.tex 文件中有直接用 latex 复刻的来自毕业论文 docx 版的封面（默认）。
+% 2，先修改“cover.docx”中的个人信息，然后将该 Word 文件另存为 cover.pdf 放在根目录下，
+%    将 info.tex 中的 \UsePDFCoverfalse 改为 \UsePDFCovertrue，最后再编译 main.tex 文件。
+
+\input{info}
+
+% ==================== 文档开始 ====================
+\begin{document}
+
+% 封面：不使用装订线
+\ifUsePDFCover
+  % ====================  插入PDF封面  ====================
+  \includepdf{cover.pdf}       %插入封面
+\else
+  \input{front/cover}
+\fi
+\input{front/declaration}
+
+% ====== 从摘要开始显示页眉，罗马数字页码 =================
+\pagestyle{fancy}
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+\input{front/abstract-cn}
+\input{front/abstract-en}
+
+% ==================== 目录 ====================
+% 目录标题由 \renewcommand{\contentsname} 自动生成
+% 如目录仅超出一两行，可将行距系数调小（如改为0.95）使其缩至一页
+\begin{spacing}{1.0}
+\tableofcontents
+\end{spacing}
+
+\newpage
+
+% ==================== 前言起切换阿拉伯数字页码 ====================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\xiaosihao\songti
+\setlength{\baselineskip}{22.5pt}  % 22.5pt 行距
+\setlength{\emergencystretch}{1em}
+
+% ==================== 正文 ====================
+
+\input{chapters/01-introduction}
+\clearpage
+\input{chapters/02-background}
+\clearpage
+\input{chapters/03-design}
+\clearpage
+\input{chapters/04-implementation}
+\clearpage
+\input{chapters/05-testing}
+\clearpage
+
+% ==================== 结论 ====================
+\input{chapters/06-conclusion}
+\clearpage
+
+% ==================== 参考文献 ====================
+\printbibliography
+\clearpage
+
+\input{back/acknowledgements}
+\clearpage
+\input{back/appendix}
+\end{document}

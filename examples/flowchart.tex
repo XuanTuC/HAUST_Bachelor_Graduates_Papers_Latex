@@ -1,0 +1,59 @@
+% !TeX root = ../main.tex
+% 在正文的 figure 环境中用 \input{examples/flowchart} 插入。
+\begin{tikzpicture}[
+    node distance=1.0cm and 1.2cm,
+    every node/.style={font=\small},
+    box/.style={
+        draw, rounded corners=3pt,
+        minimum width=3.2cm,
+        minimum height=1cm,
+        align=center
+    },
+    startend/.style={
+        circle, draw,
+        minimum size=0.7cm,
+        font=\bfseries
+    },
+    decision/.style={
+        diamond, draw,
+        aspect=2.2,
+        inner sep=2pt,
+        align=center
+    },
+    arrow/.style={
+        ->, thick,
+        >=stealth
+    }
+]
+
+% 主流程节点
+\node[box, fill=teal!8] (think)
+    {Think \\ \footnotesize 思考};
+
+\node[box, fill=orange!10, below=of think] (act)
+    {Act \\ \footnotesize 执行};
+
+\node[box, fill=violet!10, below=of act] (observe)
+    {Observe \\ \footnotesize 观察};
+
+\node[decision, fill=yellow!15, below=of observe] (decide)
+    {继续?};
+
+% 起止节点
+\node[startend, fill=green!20, right=of think] (start) {S};
+\node[startend, fill=red!15, right=of act] (end) {E};
+
+% 主流程箭头
+\draw[arrow] (start) -- (think);
+\draw[arrow] (think) -- (act);
+\draw[arrow] (act) -- (observe);
+\draw[arrow] (observe) -- (decide);
+
+% 分支：结束
+\draw[arrow] (decide.east) -| node[near end, right] {否} (end);
+
+% 分支：循环
+\draw[arrow] (decide.west) -- ++(-1.2,0)
+    |- node[pos=0.25, left] {是} (think.west);
+
+\end{tikzpicture}

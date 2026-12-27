@@ -1,0 +1,37 @@
+% !TeX root = ../main.tex
+\section{系统需求分析与总体设计}
+\label{sec:design}
+
+\subsection{需求分析}
+学生可以输入自然语言问题，查看相关段落并跳转到指南原文。管理员更新指南后，系统需要替换该指南对应的索引记录，避免过期流程继续出现在检索结果中。
+
+\subsection{系统总体设计}
+图~\ref{fig:search} 展示了索引构建和查询处理的关系。两条流程使用同一编码模型，在线查询直接读取预先生成的段落向量。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1cm and 1.1cm,
+  item/.style={boxstyle,minimum width=2.65cm,minimum height=0.9cm}]
+  % ===== 上层流水线：索引构建 =====
+  \node[item,fill=blue!6] (docs) {校园指南};
+  \node[item,fill=blue!6,right=of docs] (split) {分段与编码};
+  \node[item,fill=blue!6,right=of split] (index) {段落索引};
+  % 上层箭头
+  \draw[arrowstyle] (docs) -- (split);
+  \draw[arrowstyle] (split) -- (index);
+  % ===== 下层流水线：检索 =====
+  \node[item,fill=teal!6,below=of docs] (query) {用户提问};
+  \node[item,fill=teal!6,right=of query] (encode) {查询编码};
+  \node[item,fill=teal!6,right=of encode] (rank) {排序与展示};
+  % 下层箭头
+  \draw[arrowstyle] (query) -- (encode);
+  \draw[arrowstyle] (encode) -- (rank);
+  % 跨层连接
+  \draw[arrowstyle] (index) -- (rank);
+\end{tikzpicture}
+\caption{校园文档检索流程}
+\label{fig:search}
+\end{figure}
+
+% 插入自己的图片时，可用下面的语句替换整个 tikzpicture 环境。
+% \includegraphics[width=0.9\textwidth]{figures/system.png}

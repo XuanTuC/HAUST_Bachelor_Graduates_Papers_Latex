@@ -1,0 +1,70 @@
+% !TeX root = ../main.tex
+% 在正文的 figure 环境中用 \input{examples/architecture} 插入。
+\begin{tikzpicture}[node distance=0.8cm, every node/.style={font=\xiaowuhao}]
+    
+    % 全局 X 轴范围扩大至 -8.0 到 8.0 (总宽 16cm)，确保横向不拥挤
+
+    % ===== 第1层：前端展示层 (y=6.0~8.5, 高2.5cm) =====
+    \draw[dashed, thick, rounded corners=6pt, fill=blue!2, draw=blue!40!black!30] (-8.0,6.0) rectangle (8.0,8.5);
+    \node[font=\xiaowuhao\heiti, fill=blue!15!black!60, text=white, rounded corners=3pt, inner xsep=6pt, inner ysep=2pt, anchor=north west] at (-7.6,8.3) {前端展示层};
+    
+    \node (web) [boxstyle, fill=blue!8, minimum width=3.0cm] at (-4.5,7.25) {Web前端 (SPA)};
+    \node (api) [boxstyle, fill=blue!8, minimum width=3.0cm] at (0.0,7.25) {Fetch API};
+    \node (ui)  [boxstyle, fill=blue!8, minimum width=3.0cm] at (4.5,7.25) {HTML/CSS/JS};
+    \draw[arrowstyle, <->] (web) -- (api);
+    \draw[arrowstyle, <->] (api) -- (ui);
+    
+    % 箭头 1→2
+    \draw[arrowstyle] (0,5.9) -- node[font=\liuhao, fill=white, inner sep=3pt, rounded corners=1pt] {HTTP请求/JSON} (0,5.2);
+    
+    % ===== 第2层：后端服务层 (y=1.5~5.0, 高3.5cm) =====
+    \draw[dashed, thick, rounded corners=6pt, fill=cyan!2, draw=cyan!40!black!30] (-8.0,1.5) rectangle (8.0,5.0);
+    \node[font=\xiaowuhao\heiti, fill=cyan!20!black!55, text=white, rounded corners=3pt, inner xsep=6pt, inner ysep=2pt, anchor=north west] at (-7.6,4.8) {后端服务层};
+    
+    \node (fastapi) [boxstyle, fill=cyan!8, minimum width=4.0cm] at (0,4.2) {FastAPI 路由};
+    
+    % 下层4个模块（增加中心距至 3.6cm，避免重叠）
+    \node (analysis) [boxstyle, fill=cyan!8, minimum width=2.8cm] at (-5.4,2.4) {分析模块};
+    \node (trans)    [boxstyle, fill=cyan!8, minimum width=2.8cm] at (-1.8,2.4) {翻译模块};
+    \node (rag_mod)  [boxstyle, fill=cyan!8, minimum width=2.8cm] at (1.8,2.4)  {RAG 模块};
+    \node (solver)   [boxstyle, fill=cyan!8, minimum width=2.8cm] at (5.4,2.4)  {Solver Agent};
+    
+    % 优化连线：使用“总线分发”结构，避免斜线交叉导致的视觉拥挤
+    \coordinate (bus) at (0, 3.3);
+    \draw[arrowstyle] (fastapi.south) -- (bus);
+    \draw[thick, color=black!70] (-5.4, 3.3) -- (5.4, 3.3); % 横向总线
+    \draw[arrowstyle, <->] (-5.4, 3.3) -- (analysis.north);
+    \draw[arrowstyle, <->] (-1.8, 3.3) -- (trans.north);
+    \draw[arrowstyle, <->] (1.8, 3.3)  -- (rag_mod.north);
+    \draw[arrowstyle, <->] (5.4, 3.3)  -- (solver.north);
+    
+    % 箭头 2→3
+    \draw[arrowstyle] (0,1.4) -- node[font=\liuhao, fill=white, inner sep=3pt, rounded corners=1pt] {工作流调度} (0,0.7);
+    
+    % ===== 第3层：LangGraph工作流引擎 (y=-2.0~0.5, 高2.5cm) =====
+    \draw[dashed, thick, rounded corners=6pt, fill=orange!2, draw=orange!40!black!30] (-8.0,-2.0) rectangle (8.0,0.5);
+    \node[font=\xiaowuhao\heiti, fill=orange!20!black!55, text=white, rounded corners=3pt, inner xsep=6pt, inner ysep=2pt, anchor=north west] at (-7.6,0.3) {LangGraph 工作流引擎};
+    
+    % 5个节点（中心距 3.2cm，宽度 2.6cm，保留充足间隙）
+    \node (w1) [boxstyle, fill=orange!8, minimum width=2.6cm] at (-6.4,-0.75) {RAG检索图};
+    \node (w2) [boxstyle, fill=orange!8, minimum width=2.6cm] at (-3.2,-0.75) {分析图};
+    \node (w3) [boxstyle, fill=orange!8, minimum width=2.6cm] at (0.0,-0.75)  {建议图};
+    \node (w4) [boxstyle, fill=orange!8, minimum width=2.6cm] at (3.2,-0.75)  {ReAct\\解题图};
+    \node (w5) [boxstyle, fill=orange!8, minimum width=2.6cm] at (6.4,-0.75)  {翻译图};
+    
+    % 箭头 3→4
+    \draw[arrowstyle] (0,-2.1) -- node[font=\liuhao, fill=white, inner sep=3pt, rounded corners=1pt] {LLM/检索/执行} (0,-2.8);
+    
+    % ===== 第4层：基础设施层 (y=-6.0~-3.0, 高3.0cm) =====
+    \draw[dashed, thick, rounded corners=6pt, fill=violet!2, draw=violet!40!black!30] (-8.0,-6.0) rectangle (8.0,-3.0);
+    \node[font=\xiaowuhao\heiti, fill=violet!20!black!55, text=white, rounded corners=3pt, inner xsep=6pt, inner ysep=2pt, anchor=north west] at (-7.6,-3.2) {基础设施层};
+    
+    % 3个节点（中心距 5.0cm，彻底解决重叠问题）
+    \node (llm)   [boxstyle, fill=violet!8, minimum width=3.6cm] at (-5.0,-4.5) {LLM 服务\\DeepSeek API};
+    \node (vdb)   [boxstyle, fill=violet!8, minimum width=3.6cm] at (0.0,-4.5)  {向量数据库\\ChromaDB};
+    \node (ssh_s) [boxstyle, fill=violet!8, minimum width=3.6cm] at (5.0,-4.5)  {SSH 沙箱\\远程容器};
+    
+    % 数据流向标注（底部）
+    \node[font=\liuhao\songti, fill=black!5, draw=black!20, rounded corners=3pt, inner xsep=8pt, inner ysep=4pt] at (0,-6.8) {数据流向：用户请求 $\rightarrow$ 路由分发 $\rightarrow$ 工作流编排 $\rightarrow$ 基础设施执行 $\rightarrow$ 结果返回};
+
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% !TeX root = ../main.tex
+% 在正文的 figure 环境中用 \input{examples/cycle} 插入。
+\begin{tikzpicture}[node distance=1cm]
+    % 节点定义
+    \node (start) [boxstyle, fill=blue!6, minimum width=2.5cm] {START};
+    \node (think) [boxstyle, fill=blue!8, minimum width=3cm, below=1.5cm of start] {思考 (Thought)};
+    \node (act) [boxstyle, fill=orange!6, minimum width=3cm, below=of think] {行动 (Action)};
+    \node (obs) [boxstyle, fill=violet!6, minimum width=3cm, below=of act] {观察 (Observation)};
+    \node (end) [boxstyle, fill=red!6, minimum width=2.5cm, below=of obs] {END};
+    
+    % 主流程箭头（垂直）
+    \draw[arrowstyle] (start) -- node[right, font=\xiaowuhao] {启动} (think);
+    \draw[arrowstyle] (think) -- (act);
+    \draw[arrowstyle] (act) -- (obs);
+    \draw[arrowstyle] (obs) -- node[right, font=\xiaowuhao] {解出} (end);
+    
+    % 循环箭头（右侧紧凑回环）
+    \draw[arrowstyle] (obs.east) -- ++(1.8,0) |- node[right, font=\xiaowuhao, pos=0.3] {继续循环} ([xshift=0.6cm]think.east) -- (think.east);
+    
+ 
+    % 左侧功能标注（整合在一处）
+    \node[font=\liuhao\songti, left=0.3cm of think.west, align=right, text=blue!60!black] {分析状态\\决定下一步};
+    \node[font=\liuhao\songti, right=0.2cm of act.east, align=right, text=orange!60!black] {调用工具\\执行操作};
+    \node[font=\liuhao\songti, left=0.3cm of obs.west, align=right, text=violet!60!black] {收集结果\\更新状态};
+\end{tikzpicture}

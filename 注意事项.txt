@@ -1,0 +1,69 @@
+﻿河南科技大学计算机系毕业论文模板使用注意事项
+==========================================
+
+一、使用前提
+
+本模板必须使用 XeLaTeX 编译，参考文献使用 Biber。主文件是 main.tex。
+请保留整个模板文件夹的目录结构，所有源文件使用 UTF-8 编码。
+只想查看排版效果时，直接打开“模板预览.pdf”即可，无需安装 LaTeX。
+
+
+若使用 TeXCraft：
+在 TeXCraft 中看到 Emergency stop 怎么办
+
+如果报错为 “haustthesis.cls:5: error: Emergency stop”，请先检查编译引擎。
+第 5 行的 \RequireXeTeX 会在引擎不匹配时主动停止编译。
+TeXCraft 的内置编译选项只有 Auto、LuaLaTeX 和 pdfLaTeX，
+无法选用 XeLaTeX。可以在 TeXCraft 中编辑并保存源码，再按第三节编译。
+
+请勿删除 \RequireXeTeX。后续中文排版仍依赖 xeCJK。
+main.tex 开头的编译器注释只对支持该设置的编辑器生效。
+不要单独编译 haustthesis.cls、info.tex 或各章节文件。
+
+三、编译方式（任选一种）
+
+方式一    在线编译
+将模板根目录里的文件和子文件夹一起打包为 ZIP，上传到 Overleaf。
+把主文件设为 main.tex，编译器选 XeLaTeX，再重新编译。
+在线编译会上传项目内容，涉及保密材料时请使用本地编译。
+
+方式二    本地编译
+推荐安装完整的 TeX Live，包含中文支持、XeLaTeX、Biber、biblatex-ieee
+和 TikZ 等。安装后重新打开终端，分别运行以下两条命令检查环境。
+
+    xelatex --version
+    biber --version
+
+如果提示找不到命令，请检查软件是否已安装，安装目录下的可执行文件
+路径是否已加入 PATH。仅安装编辑器不能提供上述编译工具。
+
+在 main.tex 所在文件夹打开终端，按顺序执行以下四条命令。
+
+    xelatex main.tex
+    biber main
+    xelatex main.tex
+    xelatex main.tex
+
+第二条命令的参数是 main，不带 .tex 后缀。编译完成后查看 main.pdf。
+如果已安装 latexmk，也可以用一条命令完成上述流程。
+
+    latexmk -xelatex main.tex
+
+四、开始写作前
+
+1. 先修改 info.tex 中的题目、姓名、学院、专业、指导教师、日期和关键词。
+   中文题目只排一行时，将第二行设为 \newcommand*{\TitleSecond}{}。
+2. 默认使用 LaTeX 封面，无需 cover.pdf。若使用 Word 封面，请填写
+   cover.docx，导出一页 cover.pdf 放到 main.tex 旁边，再将 info.tex
+   中的 \UsePDFCoverfalse 改为 \UsePDFCovertrue。两处信息需自行保持一致。
+3. 摘要在 front，正文章节在 chapters，致谢和附录在 back。
+   请替换示例内容、测试数据和 references.bib 中的文献。examples 中
+   保留了原稿的绘图示例及注释，默认不参与编译。
+4. 如果目录为空或引用显示问号，请先完整执行第三节的编译步骤。
+   若问题仍在，检查 main.log 和 main.blg 中的首条错误及文献引用键。
+5. 缺少原稿指定的字体时，模板会尝试使用替代字体。不同电脑上的
+   换行和页数可能有差异，提交前请按本届学院要求核对最终 PDF。
+
+更多示例见同目录下的 README.md。
+
+若像快速编辑可使用在线latex编辑器：overleaf.com（需访问国际网）、keepresearch.com（国内好用）
