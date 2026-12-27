@@ -1,6 +1,6 @@
 # 河南科技大学计算机系本科毕业论文 LaTeX 模板
 
-[下载模板 ZIP](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/archive/refs/heads/main.zip) · [查看 14 页 PDF 预览](模板预览.pdf) · [使用注意事项](注意事项.txt) · [反馈问题](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/issues)
+[下载 Overleaf 导入包](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.1/HAUST-Overleaf.zip) · [下载完整仓库 ZIP](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/archive/refs/heads/main.zip) · [查看 14 页 PDF 预览](模板预览.pdf) · [使用注意事项](注意事项.txt) · [反馈问题](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/issues)
 
 由玄兎根据自己的河南科技大学本科毕业设计论文整理。模板包含双面排版、两种封面、学位论文声明与授权说明、中英文摘要、自动目录、六章示例、参考文献、致谢和附录。
 
@@ -8,9 +8,17 @@
 
 [![模板预览，从左到右为封面、目录和正文插图](docs/preview.png)](模板预览.pdf)
 
+## 导入 Overleaf
+
+1. 下载 [HAUST-Overleaf.zip](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.1/HAUST-Overleaf.zip)。在 Overleaf 选择 **New Project → Upload Project**，直接上传这个 ZIP，无需解压。导入包包含全部编译源文件及示例，Word 封面和预览文档在完整仓库中。
+2. 确认文件树顶层有 [main.tex](main.tex)、[latexmkrc](latexmkrc) 和 [haustthesis.cls](haustthesis.cls)。主文件选 `main.tex`。项目配置会让 latexmk 在默认 PDF 模式下也调用 XeLaTeX，参考文献由 Biber 处理。
+3. 如果日志开头仍显示 `This is pdfTeX`，或提示 `XeTeX is required`，在 **Settings → Compiler** 中选择 **XeLaTeX**，然后点 **Recompile from scratch**。请勿删除类文件中的引擎检查。
+
+**已经在写论文？** 只需把 [latexmkrc](latexmkrc) 的原始文件放在项目根目录，与 `main.tex` 同级，文件名没有前导点和扩展名。已有同名配置时请合并，保留自己的规则。无需覆盖正文、个人信息或样式文件。
+
 ## 第一次使用
 
-1. 下载并解压 ZIP，保留完整目录。在线使用时，可直接把 ZIP 导入 Overleaf。
+1. 本地使用请解压完整仓库，保留目录结构。在线导入请按上节操作。
 2. 将 [main.tex](main.tex) 设为主文件，选择 **XeLaTeX** 编译。文献工具使用 **Biber**。先编译一次示例，确认可以生成 PDF。
 3. 打开 [info.tex](info.tex) 填写中英文题目、姓名、学院、专业、导师、日期和关键词。中文题目只排一行时，把第二行保留为 `\newcommand*{\TitleSecond}{}`。题目较长时，可在同一文件里设置页眉简称。
 4. 替换摘要、各章正文、参考文献、致谢和附录。增删章节时同步修改 `main.tex` 中的 `\input` 和 `\clearpage`。

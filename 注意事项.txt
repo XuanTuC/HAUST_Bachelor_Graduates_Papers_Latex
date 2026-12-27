@@ -8,8 +8,7 @@
 只想查看排版效果时，直接打开“模板预览.pdf”即可，无需安装 LaTeX。
 
 
-若使用 TeXCraft：
-在 TeXCraft 中看到 Emergency stop 怎么办
+二、在 TeXCraft 中看到 Emergency stop 怎么办
 
 如果报错为 “haustthesis.cls:5: error: Emergency stop”，请先检查编译引擎。
 第 5 行的 \RequireXeTeX 会在引擎不匹配时主动停止编译。
@@ -23,8 +22,16 @@ main.tex 开头的编译器注释只对支持该设置的编辑器生效。
 三、编译方式（任选一种）
 
 方式一    在线编译
-将模板根目录里的文件和子文件夹一起打包为 ZIP，上传到 Overleaf。
-把主文件设为 main.tex，编译器选 XeLaTeX，再重新编译。
+在 Overleaf 新建项目，选择 Upload Project，直接上传 HAUST-Overleaf.zip。
+下载地址
+https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.1/HAUST-Overleaf.zip
+
+自行打包时，请将 main.tex、latexmkrc 和 haustthesis.cls 放在 ZIP 顶层，
+并保留各子目录。已有项目只需添加或合并 latexmkrc，无需替换论文内容。
+latexmkrc 文件名没有前导点和扩展名，负责让 latexmk 调用 XeLaTeX。
+如果仍提示 XeTeX is required，请将主文件设为 main.tex，编译器选择
+XeLaTeX，再选择 Recompile from scratch 清除旧缓存并重新编译。
+
 在线编译会上传项目内容，涉及保密材料时请使用本地编译。
 
 方式二    本地编译
