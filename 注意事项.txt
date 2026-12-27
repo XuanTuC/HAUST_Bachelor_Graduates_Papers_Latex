@@ -66,4 +66,4 @@ main.tex 开头的编译器注释只对支持该设置的编辑器生效。
 
 更多示例见同目录下的 README.md。
 
-若像快速编辑可使用在线latex编辑器：overleaf.com（需访问国际网）、keepresearch.com（国内好用）
+若想快速编辑可使用在线latex编辑器：overleaf.com（需访问国际网）、keepresearch.com（国内好用）
