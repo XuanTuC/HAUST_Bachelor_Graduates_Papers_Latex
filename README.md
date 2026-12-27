@@ -1,6 +1,8 @@
 # 河南科技大学计算机系本科毕业论文 LaTeX 模板
 
-[下载 Overleaf 快速版](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Fast.zip) · [下载完整版](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Full.zip) · [下载完整仓库 ZIP](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/archive/refs/heads/main.zip) · [查看 14 页 PDF 预览](模板预览.pdf) · [使用注意事项](注意事项.txt) · [反馈问题](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/issues)
+> **推荐使用 [KeepResearch](https://www.keepresearch.com) 在线编译。** 导入模板后，将**编译文件**设为 `main.tex`，**编译器**选 **XeLaTeX**。
+
+[下载快速版](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Fast.zip) · [下载完整版](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Full.zip) · [下载完整仓库 ZIP](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/archive/refs/heads/main.zip) · [查看 14 页 PDF 预览](模板预览.pdf) · [使用注意事项](注意事项.txt) · [反馈问题](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/issues)
 
 由玄兎根据自己的河南科技大学本科毕业设计论文整理。模板包含双面排版、两种封面、学位论文声明与授权说明、中英文摘要、自动目录、六章示例、参考文献、致谢和附录。
 
@@ -8,12 +10,20 @@
 
 [![模板预览，从左到右为封面、目录和正文插图](docs/preview.png)](模板预览.pdf)
 
-## 导入 Overleaf
+## 在线编译
+
+### 首选 KeepResearch
+
+1. 从下表下载快速版或完整版 ZIP，导入 [KeepResearch](https://www.keepresearch.com)，保留模板的目录结构。
+2. 将编译文件设为项目根目录下的 [main.tex](main.tex)，编译器选择 **XeLaTeX**。
+3. 先编译示例，确认能生成 PDF，再修改 [info.tex](info.tex) 中的论文信息。
 
 | 适用场景 | 下载 | 编译方式 |
 | --- | --- | --- |
 | 首次试用或出现编译超时 | [快速版 ZIP](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Fast.zip) | XeLaTeX + BibTeX，直接读取第三章的矢量图 |
 | 编辑 TikZ、使用原文献格式或定稿 | [完整版 ZIP](https://github.com/XuanTuC/HAUST_Bachelor_Graduates_Papers_Latex/releases/download/v1.0.2/HAUST-Overleaf-Full.zip) | XeLaTeX + Biber，编译 TikZ 源码 |
+
+### 备选 Overleaf
 
 1. 在 Overleaf 选择 **New Project → Upload Project**，直接上传一个 ZIP。两个版本均保留源码和注释。Word 封面和预览文件在完整仓库中。
 2. 在 **Settings → Compiler** 中选择 **XeLaTeX**，主文件选 [main.tex](main.tex)。确认 [latexmkrc](latexmkrc)、[haustthesis.cls](haustthesis.cls) 和主文件在同一层。
@@ -89,7 +99,7 @@ xelatex main.tex
 
 **TeXCraft 提示 `haustthesis.cls 中出现 Emergency stop` 怎么办？**
 
-模板使用 xeCJK，需要 XeLaTeX。当前 TeXCraft 内置编译器无法选择 XeLaTeX，可以保存源码后在本地编译，或使用 Overleaf 的 XeLaTeX 选项。请保留类文件中的引擎检查。
+模板使用 xeCJK，需要 XeLaTeX。当前 TeXCraft 内置编译器无法选择 XeLaTeX，可以保存源码后在本地编译，或导入 [KeepResearch](https://www.keepresearch.com) 并将编译文件设为 `main.tex`。请保留类文件中的引擎检查。
 
 **目录为空或引用显示问号怎么办？**
 
